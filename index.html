@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sound Effects -->
+    <audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_953b89.mp3" preload="auto"></audio>
+    <audio id="hoverSound" src="https://cdn.pixabay.com/download/audio/2021/09/16/audio_4d99b1.mp3" preload="auto"></audio>
+    <audio id="notificationSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6e54e9c4da.mp3" preload="auto"></audio>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Floating Bubbles Container -->
+    <div id="bubblesContainer"></div>
+
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="glass-card animate-fade-in">
+            <h1 class="app-title gradient-text">
+                <i class="fas fa-brain"></i> Quiz App
+            </h1>
+            <p class="app-subtitle">
+                <i class="fas fa-star"></i> Test your knowledge with 10 random questions! <i class="fas fa-star"></i>
+            </p>
+            <form id="usernameForm" class="username-form">
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="usernameInput" 
+                        placeholder="Enter your name" 
+                        class="username-input"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary glow-button">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+            </form>
+            <div id="highScoreDisplay" class="high-score"></div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <!-- Scoreboard (Top Right) -->
+        <div class="scoreboard animate-slide-down">
+            <div class="user-profile glass-card">
+                <div class="avatar" id="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="username-display" id="usernameDisplay">User</span>
+                    <span class="score-display">
+                        <i class="fas fa-trophy"></i> Score: <span id="currentScore">0</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="quiz-container">
+            <div class="glass-card quiz-card animate-scale-in">
+                <!-- Progress Indicator -->
+                <div class="progress-section">
+                    <span class="question-counter" id="questionCounter">
+                        <i class="fas fa-question-circle"></i> Question 1 of 10
+                    </span>
+                    <div class="progress-bar">
+                        <div class="progress-fill neon-glow" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Question -->
+                <h2 class="question-text gradient-text" id="questionText">Loading question...</h2>
+
+                <!-- Options -->
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="glass-card results-card animate-scale-in">
+            <div class="results-header">
+                <h1 class="results-title gradient-text">
+                    <i class="fas fa-check-circle"></i> Quiz Complete!
+                </h1>
+                <div class="performance-badge neon-glow" id="performanceBadge">
+                    <span id="performanceEmoji"><i class="fas fa-trophy"></i></span>
+                    <span id="performanceMessage">Outstanding!</span>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <div class="result-item animate-fade-in-up" style="animation-delay: 0.1s">
+                    <span class="result-label">
+                        <i class="fas fa-user"></i> Username:
+                    </span>
+                    <span class="result-value" id="resultUsername">User</span>
+                </div>
+                <div class="result-item highlight animate-fade-in-up" style="animation-delay: 0.2s">
+                    <span class="result-label">
+                        <i class="fas fa-star"></i> Total Score:
+                    </span>
+                    <span class="result-value gradient-text" id="resultScore">0</span>
+                </div>
+                <div class="result-item animate-fade-in-up" style="animation-delay: 0.3s">
+                    <span class="result-label">
+                        <i class="fas fa-check"></i> Correct Answers:
+                    </span>
+                    <span class="result-value" id="resultCorrect">0 / 10</span>
+                </div>
+                <div class="result-item animate-fade-in-up" style="animation-delay: 0.4s">
+                    <span class="result-label">
+                        <i class="fas fa-bullseye"></i> Accuracy:
+                    </span>
+                    <span class="result-value gradient-text" id="resultAccuracy">0%</span>
+                </div>
+                <div class="result-item animate-fade-in-up" id="highScoreResult" style="display: none; animation-delay: 0.5s">
+                    <span class="result-label">
+                        <i class="fas fa-crown"></i> High Score:
+                    </span>
+                    <span class="result-value gradient-text" id="highScoreValue">0</span>
+                </div>
+            </div>
+
+            <div class="results-chart">
+                <div class="chart-bar">
+                    <div class="chart-fill neon-glow" id="chartFill"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary restart-btn glow-button" id="restartBtn">
+                <i class="fas fa-redo"></i> Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
